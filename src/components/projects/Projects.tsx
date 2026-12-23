@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 
 // ============================================
 // PROJECT TYPE
@@ -38,13 +38,15 @@ const projects: Project[] = [
     technologies: ['Next.js 16', 'React', 'TypeScript', 'Tailwind CSS 4', 'D3', 'Firebase'],
     gradient: 'from-pink-500 to-orange-500',
     githubUrl: 'https://github.com/peterbetis/footworld',
+    liveUrl: 'https://footworld--footworld-4e989.europe-west4.hosted.app/',
   },
   {
-    title: 'Movieland',
-    description: 'Movie discovery app powered by The Movie Database API, with trailer playback.',
-    technologies: ['React', 'Redux', 'RTK', 'React Router', 'Sass', 'Testing Library', 'Firebase'],
+    title: 'Payment Cards',
+    description: 'Payment cards manager to add and edit cards, with form validation for card number, expiry date and CVC.',
+    technologies: ['React', 'React Context', 'JavaScript', 'Sass', 'Testing Library', 'Firebase'],
     gradient: 'from-violet-500 to-indigo-500',
-    liveUrl: 'https://movieland-a1692.web.app',
+    githubUrl: 'https://github.com/peterbetis/payment-cards',
+    liveUrl: 'https://casumocards.web.app/',
   },
 ];
 
@@ -188,25 +190,6 @@ export function Projects() {
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
-        </motion.div>
-
-        {/* CTA Footer */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 text-center"
-        >
-          <motion.a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-500 dark:via-purple-500 dark:to-pink-500 text-white rounded-full font-semibold shadow-md hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Let&apos;s Build Something Together
-            <ArrowUpRight className="w-5 h-5" />
-          </motion.a>
         </motion.div>
       </div>
     </section>

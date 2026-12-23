@@ -199,7 +199,7 @@ export function Hero() {
                     <motion.div
                       className="absolute h-[280px] w-[280px] md:h-[320px] md:w-[320px] rounded-full"
                       style={{
-                        background: 'conic-gradient(from 0deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2), rgba(236,72,153,0.2), rgba(59,130,246,0.2))',
+                        background: 'conic-gradient(from 0deg, rgba(53,88,232,0.2), rgba(0,163,86,0.2), rgba(143,219,11,0.2), rgba(53,88,232,0.2))',
                         padding: '2px',
                       }}
                       animate={{
@@ -217,7 +217,7 @@ export function Hero() {
                 )}
 
                 {/* Main Orb Circle with enhanced styling */}
-                <div className="relative h-56 w-56 md:h-64 md:w-64 rounded-full bg-gradient-to-br from-white via-white to-blue-50/30 dark:from-stone-900 dark:via-stone-900 dark:to-blue-950/30 shadow-[0_0_0_1px_rgba(59,130,246,0.1),0_25px_70px_rgba(59,130,246,0.2),0_0_100px_rgba(139,92,246,0.15)] dark:shadow-[0_0_0_1px_rgba(139,92,246,0.2),0_25px_70px_rgba(139,92,246,0.3),0_0_100px_rgba(139,92,246,0.2)] backdrop-blur-xl overflow-hidden flex items-center justify-center border-2 border-white/50 dark:border-stone-700/50 hover:shadow-[0_0_0_2px_rgba(59,130,246,0.2),0_35px_100px_rgba(59,130,246,0.3),0_0_120px_rgba(139,92,246,0.2)] dark:hover:shadow-[0_0_0_2px_rgba(139,92,246,0.3),0_35px_100px_rgba(139,92,246,0.4),0_0_120px_rgba(139,92,246,0.3)] transition-all duration-700 group z-10">
+                <div className="relative h-56 w-56 md:h-64 md:w-64 rounded-full bg-gradient-to-br from-white via-white to-blue-50/30 dark:from-stone-900 dark:via-stone-900 dark:to-blue-950/30 shadow-[0_0_0_1px_rgba(53,88,232,0.1),0_25px_70px_rgba(53,88,232,0.2),0_0_100px_rgba(0,163,86,0.15)] dark:shadow-[0_0_0_1px_rgba(0,163,86,0.2),0_25px_70px_rgba(0,163,86,0.3),0_0_100px_rgba(0,163,86,0.2)] backdrop-blur-xl overflow-hidden flex items-center justify-center border-2 border-white/50 dark:border-stone-700/50 hover:shadow-[0_0_0_2px_rgba(53,88,232,0.2),0_35px_100px_rgba(53,88,232,0.3),0_0_120px_rgba(0,163,86,0.2)] dark:hover:shadow-[0_0_0_2px_rgba(0,163,86,0.3),0_35px_100px_rgba(0,163,86,0.4),0_0_120px_rgba(0,163,86,0.3)] transition-all duration-700 group z-10">
                   {/* Inner subtle ring */}
                   <div className="absolute inset-0 rounded-full border border-blue-200/30 dark:border-purple-500/20" />
                   
@@ -264,7 +264,7 @@ export function Hero() {
                 )}
                 
                 {/* Enhanced glassmorphism card */}
-                <div className="relative bg-gradient-to-br from-white/80 via-white/75 to-blue-50/30 dark:from-stone-900/80 dark:via-stone-900/75 dark:to-blue-950/30 backdrop-blur-xl rounded-2xl p-6 border border-white/70 dark:border-stone-700/70 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_rgba(139,92,246,0.15)] dark:hover:shadow-[0_12px_48px_rgba(139,92,246,0.25)] hover:border-purple-200/80 dark:hover:border-purple-700/80 transition-all duration-500 group/card">
+                <div className="relative bg-gradient-to-br from-white/80 via-white/75 to-blue-50/30 dark:from-stone-900/80 dark:via-stone-900/75 dark:to-blue-950/30 backdrop-blur-xl rounded-2xl p-6 border border-white/70 dark:border-stone-700/70 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_48px_rgba(0,163,86,0.15)] dark:hover:shadow-[0_12px_48px_rgba(0,163,86,0.25)] hover:border-purple-200/80 dark:hover:border-purple-700/80 transition-all duration-500 group/card">
                   {/* Subtle inner glow */}
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/50 to-transparent dark:from-white/5 dark:to-transparent pointer-events-none" />
                   

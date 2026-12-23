@@ -30,7 +30,6 @@ const socialLinks = [
 const quickLinks = [
   { name: 'Home', href: '#home' },
  
-  { name: 'Contact', href: '#contact' },
 ];
 
 export function Footer() {

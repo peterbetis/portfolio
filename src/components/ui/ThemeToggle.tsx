@@ -49,8 +49,8 @@ export function ThemeToggle() {
           }}
           style={{
             background: isDark
-              ? 'radial-gradient(circle, rgba(139,92,246,0.6), rgba(59,130,246,0.4), rgba(236,72,153,0.3))'
-              : 'radial-gradient(circle, rgba(59,130,246,0.5), rgba(236,72,153,0.3), rgba(251,146,60,0.4))',
+              ? 'radial-gradient(circle, rgba(0,163,86,0.6), rgba(53,88,232,0.4), rgba(143,219,11,0.3))'
+              : 'radial-gradient(circle, rgba(53,88,232,0.5), rgba(143,219,11,0.3), rgba(168,245,31,0.4))',
           }}
         />
 
@@ -60,18 +60,18 @@ export function ThemeToggle() {
           animate={{
             background: isDark
               ? [
-                  'linear-gradient(135deg, rgba(30,27,75,0.9), rgba(55,48,163,0.8))',
-                  'linear-gradient(135deg, rgba(55,48,163,0.8), rgba(124,58,237,0.9))',
-                  'linear-gradient(135deg, rgba(30,27,75,0.9), rgba(55,48,163,0.8))',
+                  'linear-gradient(135deg, rgba(8,45,34,0.9), rgba(21,92,66,0.8))',
+                  'linear-gradient(135deg, rgba(21,92,66,0.8), rgba(0,149,76,0.9))',
+                  'linear-gradient(135deg, rgba(8,45,34,0.9), rgba(21,92,66,0.8))',
                 ]
               : [
                   'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(249,250,251,0.9))',
-                  'linear-gradient(135deg, rgba(251,146,60,0.2), rgba(59,130,246,0.2))',
+                  'linear-gradient(135deg, rgba(168,245,31,0.2), rgba(53,88,232,0.2))',
                   'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(249,250,251,0.9))',
                 ],
             borderColor: isDark
-              ? 'rgba(139,92,246,0.5)'
-              : 'rgba(59,130,246,0.3)',
+              ? 'rgba(0,163,86,0.5)'
+              : 'rgba(53,88,232,0.3)',
           }}
           transition={{
             duration: 0.6,
@@ -102,11 +102,11 @@ export function ThemeToggle() {
                     className="absolute w-1.5 h-1.5 rounded-full"
                     style={{
                       background: isDark
-                        ? 'rgba(139,92,246,0.8)'
-                        : 'rgba(59,130,246,0.8)',
+                        ? 'rgba(0,163,86,0.8)'
+                        : 'rgba(53,88,232,0.8)',
                       boxShadow: isDark
-                        ? '0 0 8px rgba(139,92,246,0.6)'
-                        : '0 0 8px rgba(59,130,246,0.6)',
+                        ? '0 0 8px rgba(0,163,86,0.6)'
+                        : '0 0 8px rgba(53,88,232,0.6)',
                     }}
                   />
                 ))}
@@ -125,8 +125,8 @@ export function ThemeToggle() {
             }}
             style={{
               background: isDark
-                ? 'conic-gradient(from 0deg, rgba(139,92,246,0.6), rgba(59,130,246,0.4), rgba(236,72,153,0.5), rgba(139,92,246,0.6))'
-                : 'conic-gradient(from 0deg, rgba(59,130,246,0.5), rgba(236,72,153,0.4), rgba(251,146,60,0.5), rgba(59,130,246,0.5))',
+                ? 'conic-gradient(from 0deg, rgba(0,163,86,0.6), rgba(53,88,232,0.4), rgba(143,219,11,0.5), rgba(0,163,86,0.6))'
+                : 'conic-gradient(from 0deg, rgba(53,88,232,0.5), rgba(143,219,11,0.4), rgba(168,245,31,0.5), rgba(53,88,232,0.5))',
               mask: 'radial-gradient(circle, transparent 60%, black 65%)',
               WebkitMask: 'radial-gradient(circle, transparent 60%, black 65%)',
             }}
@@ -164,7 +164,7 @@ export function ThemeToggle() {
                   }}
                   className="absolute"
                   style={{
-                    filter: 'drop-shadow(0 0 8px rgba(251,146,60,0.6))',
+                    filter: 'drop-shadow(0 0 8px rgba(168,245,31,0.6))',
                   }}
                 >
                   <Sun className="w-6 h-6 text-orange-400" fill="currentColor" />
@@ -187,8 +187,8 @@ export function ThemeToggle() {
             }}
             style={{
               background: isDark
-                ? 'radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%)'
-                : 'radial-gradient(circle, rgba(59,130,246,0.3), transparent 70%)',
+                ? 'radial-gradient(circle, rgba(0,163,86,0.4), transparent 70%)'
+                : 'radial-gradient(circle, rgba(53,88,232,0.3), transparent 70%)',
               filter: 'blur(8px)',
             }}
           />
@@ -205,12 +205,12 @@ export function ThemeToggle() {
             className="absolute top-16 right-0 whitespace-nowrap px-3 py-1.5 rounded-lg backdrop-blur-md border text-xs font-medium"
             style={{
               background: isDark
-                ? 'rgba(30,27,75,0.8)'
+                ? 'rgba(8,45,34,0.8)'
                 : 'rgba(255,255,255,0.9)',
               borderColor: isDark
-                ? 'rgba(139,92,246,0.3)'
-                : 'rgba(59,130,246,0.2)',
-              color: isDark ? 'rgba(196,181,253,0.9)' : 'rgba(59,130,246,0.9)',
+                ? 'rgba(0,163,86,0.3)'
+                : 'rgba(53,88,232,0.2)',
+              color: isDark ? 'rgba(82,199,140,0.9)' : 'rgba(53,88,232,0.9)',
             }}
           >
             {isDark ? 'Light Mode' : 'Dark Mode'}
@@ -218,14 +218,14 @@ export function ThemeToggle() {
               className="absolute -top-1 right-4 w-2 h-2 rotate-45"
               style={{
                 background: isDark
-                  ? 'rgba(30,27,75,0.8)'
+                  ? 'rgba(8,45,34,0.8)'
                   : 'rgba(255,255,255,0.9)',
                 borderLeft: isDark
-                  ? '1px solid rgba(139,92,246,0.3)'
-                  : '1px solid rgba(59,130,246,0.2)',
+                  ? '1px solid rgba(0,163,86,0.3)'
+                  : '1px solid rgba(53,88,232,0.2)',
                 borderTop: isDark
-                  ? '1px solid rgba(139,92,246,0.3)'
-                  : '1px solid rgba(59,130,246,0.2)',
+                  ? '1px solid rgba(0,163,86,0.3)'
+                  : '1px solid rgba(53,88,232,0.2)',
               }}
             />
           </motion.div>

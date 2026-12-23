@@ -48,7 +48,7 @@ function LightModeBackground() {
           ease: 'easeInOut',
         }}
         style={{
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.1), transparent)',
+          background: 'radial-gradient(circle, rgba(53, 88, 232, 0.15), rgba(0, 163, 86, 0.1), transparent)',
         }}
       />
 
@@ -65,7 +65,7 @@ function LightModeBackground() {
           ease: 'easeInOut',
         }}
         style={{
-          background: 'radial-gradient(circle, rgba(236, 72, 153, 0.15), rgba(251, 146, 60, 0.1), transparent)',
+          background: 'radial-gradient(circle, rgba(143, 219, 11, 0.15), rgba(168, 245, 31, 0.1), transparent)',
         }}
       />
 
@@ -124,16 +124,16 @@ function LightModeBackground() {
 
         <defs>
           <linearGradient id="brush1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(59, 130, 246, 0.25)" />
-            <stop offset="40%" stopColor="rgba(99, 102, 241, 0.2)" />
-            <stop offset="70%" stopColor="rgba(139, 92, 246, 0.22)" />
-            <stop offset="100%" stopColor="rgba(59, 130, 246, 0.18)" />
+            <stop offset="0%" stopColor="rgba(53, 88, 232, 0.25)" />
+            <stop offset="40%" stopColor="rgba(53, 88, 232, 0.2)" />
+            <stop offset="70%" stopColor="rgba(0, 163, 86, 0.22)" />
+            <stop offset="100%" stopColor="rgba(53, 88, 232, 0.18)" />
           </linearGradient>
           <linearGradient id="brush2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(139, 92, 246, 0.25)" />
-            <stop offset="45%" stopColor="rgba(168, 85, 247, 0.2)" />
-            <stop offset="75%" stopColor="rgba(236, 72, 153, 0.22)" />
-            <stop offset="100%" stopColor="rgba(139, 92, 246, 0.18)" />
+            <stop offset="0%" stopColor="rgba(0, 163, 86, 0.25)" />
+            <stop offset="45%" stopColor="rgba(0, 163, 86, 0.2)" />
+            <stop offset="75%" stopColor="rgba(143, 219, 11, 0.22)" />
+            <stop offset="100%" stopColor="rgba(0, 163, 86, 0.18)" />
           </linearGradient>
         </defs>
       </svg>
@@ -141,9 +141,9 @@ function LightModeBackground() {
       {/* Refined floating particles - Reduced count and opacity */}
       {[...Array(4)].map((_, i) => {
         const colors = [
-          'rgba(59, 130, 246, 0.04)',
-          'rgba(139, 92, 246, 0.03)',
-          'rgba(236, 72, 153, 0.04)',
+          'rgba(53, 88, 232, 0.04)',
+          'rgba(0, 163, 86, 0.03)',
+          'rgba(143, 219, 11, 0.04)',
         ];
         const color = colors[i % colors.length];
         const size = 100 + (i % 3) * 40;
@@ -182,9 +182,9 @@ function LightModeBackground() {
         className="absolute inset-0 opacity-8"
         style={{
           background: `
-            radial-gradient(at 18% 28%, rgba(59, 130, 246, 0.02) 0px, transparent 65%),
-            radial-gradient(at 82% 72%, rgba(236, 72, 153, 0.02) 0px, transparent 65%),
-            radial-gradient(at 48% 48%, rgba(139, 92, 246, 0.015) 0px, transparent 65%)
+            radial-gradient(at 18% 28%, rgba(53, 88, 232, 0.02) 0px, transparent 65%),
+            radial-gradient(at 82% 72%, rgba(143, 219, 11, 0.02) 0px, transparent 65%),
+            radial-gradient(at 48% 48%, rgba(0, 163, 86, 0.015) 0px, transparent 65%)
           `,
         }}
         animate={{
@@ -223,7 +223,7 @@ function DarkModeBackground() {
           ease: 'easeInOut',
         }}
         style={{
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.3), transparent)',
+          background: 'radial-gradient(circle, rgba(53, 88, 232, 0.4), rgba(0, 163, 86, 0.3), transparent)',
         }}
       />
 
@@ -241,7 +241,7 @@ function DarkModeBackground() {
           delay: 2,
         }}
         style={{
-          background: 'radial-gradient(circle, rgba(236, 72, 153, 0.4), rgba(139, 92, 246, 0.3), transparent)',
+          background: 'radial-gradient(circle, rgba(143, 219, 11, 0.4), rgba(0, 163, 86, 0.3), transparent)',
         }}
       />
 
@@ -250,9 +250,9 @@ function DarkModeBackground() {
         className="absolute inset-0 opacity-[0.02]"
         style={{
           background: `
-            radial-gradient(at 20% 30%, rgba(59, 130, 246, 0.15) 0px, transparent 70%),
-            radial-gradient(at 80% 70%, rgba(236, 72, 153, 0.15) 0px, transparent 70%),
-            radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.1) 0px, transparent 70%)
+            radial-gradient(at 20% 30%, rgba(53, 88, 232, 0.15) 0px, transparent 70%),
+            radial-gradient(at 80% 70%, rgba(143, 219, 11, 0.15) 0px, transparent 70%),
+            radial-gradient(at 50% 50%, rgba(0, 163, 86, 0.1) 0px, transparent 70%)
           `,
         }}
         animate={{
@@ -268,9 +268,9 @@ function DarkModeBackground() {
       {/* Very subtle floating particles - Minimal */}
       {[...Array(3)].map((_, i) => {
         const colors = [
-          'rgba(59, 130, 246, 0.02)',
-          'rgba(139, 92, 246, 0.015)',
-          'rgba(236, 72, 153, 0.02)',
+          'rgba(53, 88, 232, 0.02)',
+          'rgba(0, 163, 86, 0.015)',
+          'rgba(143, 219, 11, 0.02)',
         ];
         const color = colors[i % colors.length];
         const size = 120 + (i % 2) * 60;

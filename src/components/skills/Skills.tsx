@@ -55,7 +55,7 @@ function AnimatedChart() {
 
       {/* Floating percentage badge */}
       <motion.div
-        className="absolute top-0 right-0 px-2 py-1 bg-gradient-to-r from-pink-500 to-orange-500 rounded-full text-white text-xs font-bold shadow-lg"
+        className="absolute top-0 right-0 px-2 py-1 bg-gradient-to-r from-pink-500 to-orange-500 rounded-full text-stone-950 text-xs font-bold shadow-lg"
         initial={{ opacity: 0, scale: 0.5, y: 10 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: true }}
@@ -222,7 +222,7 @@ export function Skills() {
               {/* Skills */}
               <div className="flex flex-wrap gap-2 mt-auto">
                 {['JavaScript', 'TypeScript', 'React', 'Next.js', 'Svelte', 'Redux', 'React Context', 'Tailwind CSS'].map((skill, i) => (
-                  <SkillPill key={skill} skill={skill} gradient="from-pink-500 to-orange-500" delay={0.1 + i * 0.05} />
+                  <SkillPill key={skill} skill={skill} gradient="from-pink-400 to-orange-500 !text-stone-950" delay={0.1 + i * 0.05} />
                 ))}
               </div>
             </div>

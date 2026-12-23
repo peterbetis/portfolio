@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Code } from 'lucide-react';
 import { assetPath } from '@/lib/paths';
 import { useMobileOptimization } from '@/hooks/useMobileOptimization';
@@ -24,30 +24,6 @@ type ExperienceItem = {
 // EXPERIENCES DATA
 // ============================================
 const experiences: ExperienceItem[] = [
-  {
-    year: '2002',
-    role: 'Information Technologies Science Degree',
-    company: 'Cibernos Institute · Seville, Spain',
-    period: '2002 – 2005',
-    description:
-      'Degree in Information Technologies, followed by further training in relational databases and enterprise Java.',
-    highlights: [
-      'Relational Databases Development: LAMP (Linux, Apache, MySQL, PHP) environment at CENEC Academy, Seville (2005).',
-      'Java Struts & J2EE certificate at Isotrol, Seville (2008).',
-    ],
-    color: 'orange',
-  },
-  {
-    year: '2008',
-    role: 'Web Developer',
-    company: 'Nexia Global · Córdoba, Spain',
-    period: 'December 2008 – October 2010',
-    description:
-      'Web manager and developer building and maintaining sites with PHP + MySQL, CSS and jQuery, plus CMS platforms like Joomla, WordPress and Drupal.',
-    highlights: ['Design and maintenance of Microsoft SharePoint sites.'],
-    techStack: ['PHP', 'MySQL', 'CSS', 'jQuery', 'Joomla', 'WordPress', 'Drupal', 'SharePoint'],
-    color: 'blue',
-  },
   {
     year: '2011',
     role: 'Web Developer',
@@ -167,7 +143,7 @@ const getColorClasses = (color: string) => {
       border: 'border-blue-500/20',
     },
     orange: {
-      gradient: 'from-orange-500 to-pink-600',
+      gradient: 'from-orange-600 to-pink-700',
       bg: 'bg-orange-500',
       text: 'text-orange-600',
       border: 'border-orange-500/20',
@@ -184,21 +160,170 @@ const getColorClasses = (color: string) => {
 };
 
 // ============================================
+// SCROLL-DRAWN TIMELINE LINE
+// ============================================
+// A segment of the timeline path. `v0`/`v1` is the vertical scroll range (in container pixels) over which it is drawn:
+// vertical runs use their real y, and each crossing between cards is drawn while its own gap scrolls past.
+type Segment =
+  | { kind: 'line'; x0: number; y0: number; x1: number; y1: number; len: number; v0: number; v1: number }
+  | { kind: 'arc'; cx: number; cy: number; a0: number; a1: number; len: number; v0: number; v1: number };
+type TimelineGeometry = { d: string; width: number; height: number; segments: Segment[]; total: number };
+
+const CORNER = 48;
+
+// Position of an element relative to an ancestor, ignoring CSS transforms (so entrance animations don't skew it)
+function offsetWithin(el: HTMLElement, ancestor: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== ancestor) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { x, y };
+}
+
+// Builds a path through every year badge: down the badge's outer edge, across the gap between cards, down to the next badge
+function buildPath(container: HTMLElement): TimelineGeometry | null {
+  const cards = Array.from(container.querySelectorAll<HTMLElement>('[data-timeline-card]'));
+  const points = cards.flatMap((card) => {
+    const badge = card.querySelector<HTMLElement>('[data-timeline-badge]');
+    if (!badge || badge.offsetParent === null) return [];
+    const b = offsetWithin(badge, container);
+    const c = offsetWithin(card, container);
+    return [{ x: b.x + badge.offsetWidth / 2, y: b.y + badge.offsetHeight / 2, cardTop: c.y, cardBottom: c.y + card.offsetHeight }];
+  });
+  if (points.length < 2) return null;
+
+  const r = CORNER;
+  const segments: Segment[] = [];
+  const line = (x0: number, y0: number, x1: number, y1: number) =>
+    segments.push({ kind: 'line', x0, y0, x1, y1, len: Math.hypot(x1 - x0, y1 - y0), v0: y0, v1: y1 });
+  const arc = (cx: number, cy: number, a0: number, a1: number) =>
+    segments.push({ kind: 'arc', cx, cy, a0, a1, len: (Math.PI / 2) * r, v0: 0, v1: 0 });
+
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i];
+    const b = points[i + 1];
+    const midY = (a.cardBottom + b.cardTop) / 2;
+    const dir = Math.sign(b.x - a.x) || 1;
+
+    line(a.x, a.y, a.x, midY - r);
+    const crossingStart = segments.length;
+    arc(a.x + dir * r, midY - r, dir > 0 ? Math.PI : 0, Math.PI / 2);
+    line(a.x + dir * r, midY, b.x - dir * r, midY);
+    arc(b.x - dir * r, midY + r, -Math.PI / 2, dir > 0 ? 0 : -Math.PI);
+
+    // Spread the two corners and the horizontal run over the scroll range midY - r .. midY + r
+    const crossing = segments.slice(crossingStart);
+    const crossingLen = crossing.reduce((sum, seg) => sum + seg.len, 0);
+    let acc = 0;
+    for (const seg of crossing) {
+      seg.v0 = midY - r + (2 * r * acc) / crossingLen;
+      acc += seg.len;
+      seg.v1 = midY - r + (2 * r * acc) / crossingLen;
+    }
+    line(b.x, midY + r, b.x, b.y);
+
+    d += ` L ${a.x} ${midY - r} A ${r} ${r} 0 0 ${dir > 0 ? 0 : 1} ${a.x + dir * r} ${midY}`;
+    d += ` L ${b.x - dir * r} ${midY} A ${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${b.x} ${midY + r} L ${b.x} ${b.y}`;
+  }
+
+  const total = segments.reduce((sum, seg) => sum + seg.len, 0);
+  return { d, width: container.offsetWidth, height: container.offsetHeight, segments, total };
+}
+
+// Drawn length and tip position for a scroll position (in container pixels)
+function locate(geo: TimelineGeometry, v: number) {
+  let drawnLen = 0;
+  for (const seg of geo.segments) {
+    if (v <= seg.v1 || seg === geo.segments[geo.segments.length - 1]) {
+      const f = Math.min(1, Math.max(0, (v - seg.v0) / (seg.v1 - seg.v0 || 1)));
+      const point =
+        seg.kind === 'line'
+          ? { x: seg.x0 + (seg.x1 - seg.x0) * f, y: seg.y0 + (seg.y1 - seg.y0) * f }
+          : (() => {
+              const angle = seg.a0 + (seg.a1 - seg.a0) * f;
+              return { x: seg.cx + CORNER * Math.cos(angle), y: seg.cy + CORNER * Math.sin(angle) };
+            })();
+      return { fraction: (drawnLen + seg.len * f) / geo.total, ...point };
+    }
+    drawnLen += seg.len;
+  }
+  return { fraction: 1, x: 0, y: 0 };
+}
+
+function TimelineLine({ containerRef, reduceMotion }: { containerRef: React.RefObject<HTMLDivElement | null>; reduceMotion: boolean }) {
+  const [geo, setGeo] = useState<TimelineGeometry | null>(null);
+  const drawn = useMotionValue(reduceMotion ? 1 : 0);
+  const tipX = useMotionValue(0);
+  const tipY = useMotionValue(0);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start 65%', 'end 65%'] });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const measure = () => setGeo(buildPath(container));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [containerRef]);
+
+  const update = (progress: number) => {
+    if (!geo) return;
+    const { fraction, x, y } = locate(geo, reduceMotion ? Infinity : progress * geo.height);
+    drawn.set(fraction);
+    tipX.set(x);
+    tipY.set(y);
+  };
+
+  useMotionValueEvent(scrollYProgress, 'change', update);
+  useEffect(() => update(scrollYProgress.get()), [geo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!geo) return null;
+
+  return (
+    <svg
+      className="absolute inset-0 pointer-events-none hidden lg:block overflow-visible"
+      width={geo.width}
+      height={geo.height}
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="timelineGradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={geo.height}>
+          <stop offset="0%" stopColor="#3558e8" />
+          <stop offset="50%" stopColor="#00a356" />
+          <stop offset="100%" stopColor="#8fdb0b" />
+        </linearGradient>
+      </defs>
+      {/* Full route, faint, so the path ahead is always visible */}
+      <path d={geo.d} className="stroke-stone-300 dark:stroke-stone-700" strokeWidth={2} strokeDasharray="6 8" strokeLinecap="round" />
+      {/* Scroll-driven progress */}
+      <motion.path d={geo.d} stroke="url(#timelineGradient)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" style={{ pathLength: drawn }} />
+      {!reduceMotion && (
+        <>
+          <motion.circle r={12} cx={tipX} cy={tipY} fill="url(#timelineGradient)" opacity={0.25} />
+          <motion.circle r={6} cx={tipX} cy={tipY} fill="url(#timelineGradient)" className="stroke-white dark:stroke-stone-900" strokeWidth={2} />
+        </>
+      )}
+    </svg>
+  );
+}
+
+// ============================================
 // EXPERIENCE COMPONENT
 // ============================================
 export function Experience() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start center', 'end center'],
-  });
-  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
   const { shouldReduceMotion } = useMobileOptimization();
 
   return (
     <section
       id="experience"
-      ref={ref}
       className="relative py-12 md:py-16 px-6 overflow-hidden"
     >
       <div className="absolute inset-0 bg-background/90 backdrop-blur-md" />
@@ -223,31 +348,9 @@ export function Experience() {
         </motion.div>
 
         {/* Timeline wrapper */}
-        <div className="relative">
-          {/* Curved SVG path */}
-          <svg
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none hidden lg:block"
-            viewBox="0 0 800 1400"
-            fill="none"
-          >
-            <motion.path
-              d="M 400 0 Q 200 200 400 400 T 400 800 Q 600 1000 400 1200 Q 200 1300 400 1400"
-              stroke="url(#pathGradient)"
-              strokeWidth="2"
-              strokeDasharray="8 8"
-              fill="none"
-              style={{ pathLength }}
-              opacity={0.25}
-            />
-            <defs>
-              <linearGradient id="pathGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#3B82F6" />
-                <stop offset="33%" stopColor="#8B5CF6" />
-                <stop offset="66%" stopColor="#EC4899" />
-                <stop offset="100%" stopColor="#0EA5E9" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <div ref={timelineRef} className="relative">
+          {/* Line drawn through the year badges as you scroll */}
+          <TimelineLine containerRef={timelineRef} reduceMotion={shouldReduceMotion} />
 
           {/* Experience cards */}
           <div className="space-y-24 md:space-y-32 relative">
@@ -258,12 +361,13 @@ export function Experience() {
               return (
                 <motion.div
                   key={index}
+                  data-timeline-card
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ 
                     duration: 0.6, 
-                    delay: index * 0.15,
+                    delay: 0,
                     ease: 'easeOut'
                   }}
                   className={`relative ${
@@ -278,14 +382,15 @@ export function Experience() {
                       viewport={{ once: true }}
                       transition={{ 
                         duration: 0.5, 
-                        delay: index * 0.15 + 0.2, 
+                        delay: 0.2, 
                         type: 'spring',
                         stiffness: 200,
                         damping: 15
                       }}
+                      data-timeline-badge
                       className={`absolute ${
                         isEven ? '-right-32 lg:right-auto lg:-left-32' : '-right-32'
-                      } top-8 hidden lg:block`}
+                      } top-8 hidden lg:block z-10`}
                     >
                       <div
                         className={`w-20 h-20 rounded-full bg-gradient-to-br ${colors.gradient} shadow-xl flex items-center justify-center ${exp.year === '∞' ? 'animate-pulse' : ''}`}
@@ -316,7 +421,7 @@ export function Experience() {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.15 + 0.1 }}
+                      transition={{ duration: 0.5, delay: 0.1 }}
                       whileHover={{ scale: 1.01, y: -6 }}
                       className={`relative bg-white/75 dark:bg-stone-900/75 backdrop-blur-md p-6 lg:p-8 rounded-2xl border ${colors.border} shadow-md group-hover:shadow-xl group-hover:border-opacity-50 transition-all duration-300`}
                     >
@@ -359,7 +464,7 @@ export function Experience() {
                                 initial={{ opacity: 0, x: -10 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: index * 0.15 + 0.3 + idx * 0.08 }}
+                                transition={{ duration: 0.4, delay: 0.3 + idx * 0.08 }}
                                 className="flex gap-2.5"
                               >
                                 <div className={`flex-shrink-0 w-1 rounded-full bg-gradient-to-b ${colors.gradient} mt-1.5`} />
@@ -377,7 +482,7 @@ export function Experience() {
                             initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: index * 0.15 + 0.5 }}
+                            transition={{ duration: 0.4, delay: 0.5 }}
                             className="mt-5 pt-5 border-t border-stone-200/60 dark:border-stone-700/60"
                           >
                             <div className="flex items-center gap-2 mb-3">
@@ -393,7 +498,7 @@ export function Experience() {
                                   initial={{ opacity: 0, scale: 0.8 }}
                                   whileInView={{ opacity: 1, scale: 1 }}
                                   viewport={{ once: true }}
-                                  transition={{ duration: 0.3, delay: index * 0.15 + 0.55 + idx * 0.04 }}
+                                  transition={{ duration: 0.3, delay: 0.55 + idx * 0.04 }}
                                   whileHover={{ scale: 1.05, y: -1 }}
                                   className={`px-2.5 py-1 text-xs font-medium rounded-full bg-gradient-to-r ${colors.gradient} text-white shadow-sm hover:shadow-md transition-all`}
                                 >
@@ -409,7 +514,7 @@ export function Experience() {
                           initial={{ width: 0 }}
                           whileInView={{ width: 64 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.6, delay: index * 0.15 + 0.4 }}
+                          transition={{ duration: 0.6, delay: 0.4 }}
                           className={`h-0.5 bg-gradient-to-r ${colors.gradient} mt-5 rounded-full`}
                         />
                       </div>
