@@ -1,24 +1,87 @@
-# Pedro Carmona · Portfolio
+# Pedro Carmona — Portfolio
 
-A one-page portfolio built with React, Vite, TypeScript and Tailwind CSS. The layout is inspired by [Brittany Chiang](https://brittanychiang.com)'s portfolio: a sticky intro column with section navigation on the left, and About, Experience, Projects and Education on the right.
+A creative, modern portfolio site built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
-## Run
+## 🚀 Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Animation:** Framer Motion
+- **Icons:** Lucide React
+
+## 📦 Getting Started
+
+### Development
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run preview  # serve the build locally
+npm run dev
 ```
 
-## Editing content
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-All the text lives in `src/data.ts` (profile, About paragraphs, jobs, projects, education); the layout in `src/App.tsx` reads from it. In About, wrap words in `**double asterisks**` to highlight them.
+### Production Build
 
-- Project screenshots: `public/projects/` (16:9-ish, about 960px wide).
-- Résumé linked from "View Full Résumé": `public/resume.pdf`.
-- Tab icon: `public/favicon.svg`.
+```bash
+npm run build
+npm start
+```
 
-## Deploying
+### Linting
 
-`npm run build` outputs a static site in `dist/`, which any static host serves: Vercel, Netlify, GitHub Pages or Firebase Hosting.
+```bash
+npm run lint
+```
+
+## 📁 Project Structure
+
+```
+/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── layout.tsx         # Root layout
+│   │   ├── page.tsx           # Home page
+│   │   └── globals.css        # Global styles
+│   ├── components/             # React components
+│   │   ├── hero/              # Hero section
+│   │   ├── skills/            # Skills section
+│   │   ├── experience/        # Experience timeline
+│   │   ├── projects/          # Projects showcase
+│   │   ├── contact/           # Contact form
+│   │   ├── background/        # Animated background
+│   │   ├── ui/                # UI components (ThemeToggle)
+│   │   └── providers/         # Context providers
+│   ├── contexts/              # React contexts (Theme)
+│   └── lib/                   # Utility functions
+├── public/
+│   └── hero/                  # Avatar image
+└── types/                     # TypeScript type definitions
+```
+
+## 🎨 Features
+
+- ✨ Modern, responsive design
+- 🌓 Dark/Light mode toggle
+- 📱 Mobile-first, fully responsive
+- 🎭 Smooth animations with Framer Motion
+- ⚡ Optimized performance
+- 🔍 SEO optimized
+- ♿ Accessibility features
+
+## 📝 Deployment
+
+The site is a static export (`next build` → `docs/`) hosted on Firebase Hosting (project `pedro-carmona`):
+
+```bash
+npm run deploy
+```
+
+Pull requests get a Firebase preview deploy via GitHub Actions.
+
+## 📚 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [Framer Motion Documentation](https://www.framer.com/motion/)
+
